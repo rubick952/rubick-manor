@@ -1,0 +1,165 @@
+name: Manor release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/manor-cos.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: '同步最新正式版到腾讯云，并在校验成功后更新两个版本号。关闭时只检查安装包。'
+        type: boolean
+        required: true
+        default: false
+permissions: {}
+concurrency:
+  group: manor-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'rubick952/rubick-manor' &&
+      (((github.event_name == 'workflow_dispatch' || github.event_name == 'push') && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      uploaded: ${{ steps.mirror.outputs.uploaded }}
+    steps:
+      - name: Validate latest stable release and manifest
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          HOST: ${{ vars.COS_DOMAIN }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, re, subprocess, urllib.request, zipfile
+          from pathlib import Path
+          def require(ok, msg):
+              if not ok: raise SystemExit(msg)
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/rubick952/rubick-manor/'+path]))
+          def parts(v):
+              require(re.fullmatch(r'(?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2,3}',v),'Invalid version')
+              t = tuple(map(int,v.split('.')))
+              require(max(t) <= 65535, 'Version out of bounds')
+              return t + (0,)*(4-len(t))
+          rel = api('releases/latest')
+          tag = rel['tag_name']
+          require(not rel['draft'] and not rel['prerelease'] and tag.startswith('v'),'Stable v-tag required')
+          require(os.getenv('RELEASE_TAG','') in ('',tag), 'Release is no longer current')
+          v = tag[1:]
+          current = json.loads(base64.b64decode(api('contents/version.json?ref=main')['content']))['version']
+          require(parts(v) >= parts(current), 'Refusing downgrade')
+          name = 'Rubick-Manor-'+tag+'.zip'
+          matches = [a for a in rel['assets'] if a['name']==name and a['state']=='uploaded']
+          require(len(matches)==1, 'One matching release asset required')
+          asset = matches[0]
+          url = 'https://github.com/rubick952/rubick-manor/releases/download/'+tag+'/'+name
+          require(asset['browser_download_url']==url and 0 < asset['size'] <= 128*1024*1024, 'Invalid release asset')
+          with urllib.request.urlopen(url,timeout=75) as r: data=r.read(asset['size']+1)
+          digest = hashlib.sha256(data).hexdigest()
+          require(len(data)==asset['size'] and asset.get('digest')=='sha256:'+digest, 'GitHub file integrity check failed')
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              require(z.namelist().count('manifest.json')==1 and sum(i.file_size for i in z.infolist()) < 512*1024*1024, 'Invalid archive')
+              require(z.testzip() is None,'Corrupted ZIP')
+              manifest=json.loads(z.read('manifest.json'))
+          require(manifest['version']==v and manifest['name']=="Rubick's Manor" and manifest['manifest_version']==3,'Wrong extension or version')
+          host=os.environ['HOST']
+          if host and parts(v)>=parts('0.1.85'):
+              require('https://'+host+'/*' in manifest['host_permissions'],'Wrong COS host in plugin')
+          Path('bundle.zip').write_bytes(data)
+          Path('release.json').write_text(json.dumps(dict(version=v,name=name,digest=digest)))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('version='+v,file=f)
+          print('Checked',name,len(data),digest)
+          PY
+      # Verification on a workflow edit never uploads or writes any version file.
+      - name: Install Tencent COS SDK
+        if: inputs.publish || (github.event_name == 'release' && vars.COS_DOMAIN != '')
+        run: |
+          python3 -m venv .cos
+          .cos/bin/python -m pip install --disable-pip-version-check --quiet 'cos-python-sdk-v5==1.9.47'
+      - name: Upload and verify the public ZIP before publishing the version
+        id: mirror
+        if: inputs.publish || (github.event_name == 'release' && vars.COS_DOMAIN != '')
+        env:
+          HOST: ${{ vars.COS_DOMAIN }}
+          COS_SECRET_ID: ${{ secrets.COS_SECRET_ID }}
+          COS_SECRET_KEY: ${{ secrets.COS_SECRET_KEY }}
+        run: |
+          .cos/bin/python - <<'PY'
+          import hashlib, json, os, re, urllib.request
+          from pathlib import Path
+          from qcloud_cos import CosConfig, CosS3Client
+          host=os.environ['HOST']
+          m=re.fullmatch(r'([a-z0-9][a-z0-9-]*[a-z0-9]-[0-9]{5,16})\.cos\.(ap-(?:guangzhou|shanghai|beijing|chengdu|nanjing|chongqing))\.myqcloud\.com',host)
+          if not m or not os.getenv('COS_SECRET_ID') or not os.getenv('COS_SECRET_KEY'):
+              raise SystemExit('Configure COS_DOMAIN and both COS secrets before synchronization.')
+          bucket,region=m.groups()
+          cfg=CosConfig(Region=region,SecretId=os.environ.pop('COS_SECRET_ID'),SecretKey=os.environ.pop('COS_SECRET_KEY'),Scheme='https',Timeout=60)
+          cos=CosS3Client(cfg)
+          meta=json.loads(Path('release.json').read_text())
+          data=Path('bundle.zip').read_bytes()
+          if hashlib.sha256(data).hexdigest()!=meta['digest']: raise SystemExit('Local ZIP changed')
+          def send(name,body,mime,cache):
+              key='releases/'+name
+              opts={'ContentDisposition':'attachment; filename="'+name+'"'} if name.endswith('.zip') else {}
+              try:
+                  cos.put_object(Bucket=bucket,Key=key,Body=body,ContentType=mime,CacheControl=cache,EnableMD5=True,**opts)
+              except Exception as e:
+                  raise SystemExit('Upload failed at '+key+' ('+type(e).__name__+'). Check the upload policy and credentials.') from None
+              url='https://'+host+'/'+key
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'Cache-Control':'no-cache'}),timeout=75) as r:
+                  if r.geturl()!=url or r.status!=200 or r.read(len(body)+1)!=body: raise SystemExit('Public copy differs at '+key)
+              print('Verified anonymous download:',key)
+          send(meta['name'],data,'application/zip','public, max-age=3600')
+          info=(json.dumps({'version':meta['version']},indent=2)+'\n').encode()
+          send('version.json',info,'application/json','no-store')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('uploaded=yes',file=f)
+          PY
+  announce:
+    needs: verify
+    if: needs.verify.outputs.uploaded == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Update GitHub Pages and check the live version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, subprocess, time, urllib.request
+          version=os.environ['VERSION']
+          def api(path, method='GET', payload=None):
+              cmd=['gh','api','--method',method,'repos/rubick952/rubick-manor/'+path]
+              if payload is not None: cmd+=['--input','-']
+              return json.loads(subprocess.check_output(cmd,input=json.dumps(payload).encode() if payload else None))
+          if api('releases/latest')['tag_name']!='v'+version: raise SystemExit('A newer release is available')
+          old=api('contents/version.json?ref=main')
+          current=json.loads(base64.b64decode(old['content']))['version']
+          if tuple(map(int,current.split('.')))>tuple(map(int,version.split('.'))): raise SystemExit('Refusing downgrade')
+          def live():
+              try:
+                  req=urllib.request.Request('https://rubick952.github.io/rubick-manor/version.json',headers={'Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(req,timeout=6) as r: return json.loads(r.read(2048))=={'version':version}
+              except (OSError,ValueError): return False
+          if current!=version:
+              data=(json.dumps({'version':version},indent=2)+'\n').encode()
+              api('contents/version.json','PUT',dict(branch='main',message='Publish version '+version,sha=old['sha'],content=base64.b64encode(data).decode()))
+          if not live():
+              api('pages/builds','POST')
+              for _ in range(18):
+                  time.sleep(10)
+                  if live(): break
+              else: raise SystemExit('Pages did not update in time. Check deployment, then rerun.')
+          print('Both version files verified:',version)
+          PY
