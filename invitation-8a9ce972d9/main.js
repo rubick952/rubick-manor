@@ -10,9 +10,9 @@ const info = [
   {room:'星象观测室',title:'今天的团战，值得重抽吗？',lead:'一眼看完各地区的异色首领。对照你的追闪目标和收藏，比较当前与预计重抽的两只。两只都有了，再看谁更抢手。',
    tips:['对比不吃果和使用金色蔓莓果各需多少球。','把团战加入捕获顺序，快到神兽命中时提醒切换。','规划挑战阵容，也能查看路闪候选章节。'],
    views:[['每日团战','daily'],['神兽捕捉','catch'],['阵容分析','teams'],['路闪预测','road']]},
-  {room:'星象观测室',title:'下一颗糖，先喂给谁？',lead:'结合队伍的转生进度、手里的资源和下一个挑战目标，挑出值得优先培养的伙伴。',
-   tips:['看培养优先级，比较资源分配方案。','分开查看辅助和亲代，按类别查辅助效果。','比较有无比克提尼时的许愿奖励。'],
-   views:[['养成总览','growth'],['寄放亲代','helpers'],['许愿预测','wish']]},
+  {room:'星象观测室',title:'蛋快孵好了吗？',lead:'打开培育屋，先看每个蛋巢还要等多久。切到「寄放与模拟」，查看辅助效果、百变怪专用位和亲代，试试下一颗蛋会有什么不同。',
+   tips:['按类别和转生阶级查看辅助效果。','在独立的基拉祈许愿页预览未来 10 次奖励。','根据队伍进度和资源，规划培养顺序。'],
+   views:[['孵化进度','nest'],['寄放模拟','helpers'],['基拉祈许愿','wish'],['养成总览','growth']]},
   {room:'洋馆拍卖厅',title:'什么时候交换更合适？',lead:'按本地时间查看交换大厅的热度，比较不同时段的交换速度，挑一个适合挂牌的时间。',
    tips:['看当前热度和下一次变化时间。','双向对比，看看双方的伙伴有多抢手。','选好交换伙伴和想要的伙伴，再做试算。'],
    views:[['时刻表','hours'],['抢手度','demand'],['交易试算','exchange']]},
@@ -135,6 +135,9 @@ function route(hash){
     guide(hash==='#upgrade'?'upgrade':'install');
     if(hash==='#upgrade')$('[data-guide=upgrade]').focus({preventScroll:true});
     $('#install').scrollIntoView();
+  }else if(hash==='#nest'||hash==='#wish'||hash==='#helpers'){
+    chosen[2]=info[2].views.findIndex(([,key])=>'#'+key===hash);activate(2);tabs[2].focus({preventScroll:true});
+    $('#features').scrollIntoView();
   }else if(hash==='#catch'||hash==='#daily'){
     chosen[1]=info[1].views.findIndex(([,key])=>'#'+key===hash);activate(1);tabs[1].focus({preventScroll:true});
     $('#features').scrollIntoView();
