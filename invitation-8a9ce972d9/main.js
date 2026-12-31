@@ -2,6 +2,7 @@
 'use strict';
 const $ = (s,el=document)=>el.querySelector(s);
 const all = (s,el=document)=>Array.from(el.querySelectorAll(s));
+const assetQuery = new URL(document.currentScript.src).search;
 const info = [
   {room:'洋馆藏书室',title:'想找的那只，在哪儿遇见？',lead:'按名称、编号、属性或招式查图鉴。看看它在哪一章出没、怎么进化，再对照自己的收集进度。',
    tips:['按持有情况筛选，也能同时查多个招式。','按进化家族找出还缺哪些异色。','在强度榜搜招式，筛出能学会它的精灵。'],
@@ -43,7 +44,7 @@ function view(j){
   chosen[active]=j;
   const [label,file]=info[active].views[j];
   const name=document.documentElement.dataset.theme==='day'?'day':'night';
-  const src=''+name+'-'+file+'.webp';
+  const src=name+'-'+file+'.webp'+assetQuery;
   if(screen.getAttribute('src')!==src)screen.src=src;
   screen.alt=label+' · 洋馆插件示例界面';
   $('#screenName').textContent=label;
