@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>鲁比克洋馆 · Rubick’s Manor</title>
+  <meta name="description" content="鲁比克洋馆随行插件的功能导览、下载、安装指南和更新日志。">
+  <meta name="robots" content="noindex,nofollow,noimageindex,nosnippet">
+  <meta name="theme-color" content="#0d0c20"><meta name="referrer" content="no-referrer">
+  <link rel="icon" href="manor.png" type="image/png">
+  <link rel="preload" href="midnight.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="manor.woff" as="font" type="font/woff" crossorigin>
+  <script>try{if(localStorage.rmGarden==='day')document.documentElement.dataset.theme='day'}catch{}</script>
+  <link rel="stylesheet" href="style.css"><script defer src="scene.js"></script><script defer src="main.js"></script><script defer src="notice.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true">
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.5v2.6m0 15.8v2.6M1.5 12h2.6m15.8 0h2.6M4.6 4.6l1.9 1.9m11 11 1.9 1.9m-14.8 0 1.9-1.9m11-11 1.9-1.9"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/><path d="M17 2v6m-3-3h6m1 4v3m-1.5-1.5h3"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.6.1.8-.25.8-.56v-2.1c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.73.08-.72.08-.72 1.17.08 1.77 1.19 1.77 1.19 1.02 1.77 2.69 1.26 3.35.96.1-.75.4-1.27.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.3 11.3 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.42.36.79 1.06.79 2.15v3.12c0 .3.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2.5v12.4M7 10.1l5 5 5-5M3.2 15.4v3.2c0 1.3.7 2 2 2h13.6c1.3 0 2-.7 2-2v-3.2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4.7v14q5-1.7 10 1.3 5-3 10-1.3v-14Q17 3 12 6Zm0 0v14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h1"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.5 4 20 12 6.5 20Z"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M10 7v6M7 10h6"/></symbol>
+  <symbol id="glint" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0c1.6 8.3 3.6 10.5 12 12-8.4 1.5-10.4 3.7-12 12C10.4 15.7 8.4 13.5 0 12 8.4 10.5 10.4 8.3 12 0Z"/></symbol>
+</svg>
+<a class="skip" href="#features">跳至功能导览</a>
+<header>
+  <div class="head-wrap">
+    <a class="brand" href="#home"><img src="manor.png" width="42" height="42" alt="">鲁比克洋馆</a>
+    <nav aria-label="网页导航" id="nav">
+      <a aria-current="location" href="#home">首页</a><a href="#features">功能导览</a><a href="#install">安装指南</a><a href="#updates">更新日志</a><a href="#faq">常见问题</a>
+    </nav>
+    <div class="utilities">
+      <button id="theme" class="icon-button" aria-label="切换至庭院茶会" title="切换至庭院茶会"><svg class="night"><use href="#sun"/></svg><svg class="day"><use href="#moon"/></svg></button>
+      <a href="https://github.com/rubick952/rubick-manor" class="github" target="_blank" rel="noopener" aria-label="访问 GitHub 仓库"><svg><use href="#git"/></svg><span>GitHub</span></a>
+      <button class="icon-button" id="toggle" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="home" class="hero" aria-labelledby="title">
+    <div class="vista">
+      <div class="painting"><img id="nightArt" src="midnight.webp" alt="" fetchpriority="high"><img id="dayArt" alt="" src="teatime.webp" fetchpriority="low"></div>
+      <div class="shade"></div><canvas id="weather" aria-hidden="true"></canvas>
+      <div class="partners"></div>
+    </div>
+    <div class="welcome">
+      <div class="signature" lang="en"><i></i>Rubick’s Manor<i></i></div>
+      <h1 id="title">鲁比克洋馆<svg aria-hidden="true"><use href="#glint"/></svg></h1>
+      <p>查图鉴、追异色、规划队伍。<br>在游戏里打开洋馆，看看下一球该留给谁。</p>
+      <div class="actions">
+        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.11/Rubick-Manor-v0.2.11.zip"><svg><use href="#download"/></svg>立即下载</a>
+        <a class="cta secondary" href="#install"><svg><use href="#book"/></svg>安装指南</a>
+      </div>
+      <div class="for"><a class="version" title="查看更新日志" href="#updates"><span data-version>v0.2.11</span></a><span>Chrome / Edge 桌面插件</span></div>
+    </div>
+    <a class="scroll" aria-label="向下浏览功能导览" href="#features"><span></span></a>
+    <button id="motion" class="icon-button" title="暂停动画" aria-label="暂停动画"><svg><use href="#pause"/></svg></button>
+  </section>
+  <section id="features" class="section" aria-labelledby="f-heading">
+    <h2 id="f-heading">功能导览</h2>
+    <div class="switchboard" role="tablist" aria-label="选择功能">
+      <button role="tab" aria-controls="demo" aria-selected="true"><img src="nav-violet-book.png" alt="">图鉴资料</button>
+      <button role="tab" aria-controls="demo" aria-selected="false"><img src="nav-shiny-charm.png" alt="">预测工具</button>
+      <button role="tab" aria-controls="demo" aria-selected="false"><img src="mystery-candy.png" alt="">养成规划</button>
+      <button role="tab" aria-controls="demo" aria-selected="false"><img src="nav-linking-cord.png" alt="">交换大厅</button>
+      <button role="tab" aria-controls="demo" aria-selected="false"><img src="nav-bicycle.png" alt="">自动化</button>
+    </div>
+    <div id="demo" role="tabpanel" tabindex="0">
+      <div class="stories">
+        <div class="story">
+          <div class="room"><svg><use href="#glint"/></svg><span>洋馆藏书室</span></div>
+          <h3>想找的那只，在哪儿遇见？</h3>
+          <p>按名称、编号或属性搜索，查看出没地点和进化条件，再对照自己的收集进度。</p>
+          <ul><li>图鉴大全</li><li>异色珍藏册</li><li>技能强度榜</li></ul>
+          <div class="examples" aria-label="查看不同功能的界面"></div>
+        </div>
+      </div>
+      <div class="stage"><div class="orbit"></div>
+        <button class="enlarge" aria-label="放大插件界面"><img id="screen" src="night-dex.webp" loading="lazy" decoding="async" width="456" height="888" alt="图鉴大全界面"><span><svg><use href="#zoom"/></svg>查看大图</span></button>
+        <span class="caption"><span id="screenName" aria-live="polite">图鉴大全</span> · 示例存档</span>
+      </div>
+    </div>
+  </section>
+  <section id="install" class="section band" aria-labelledby="i-heading">
+    <h2 id="i-heading">安装指南</h2>
+    <div class="modes" role="group" aria-label="选择安装指南">
+      <button aria-pressed="true" aria-controls="firstInstall" data-guide="install">首次安装</button>
+      <button aria-pressed="false" aria-controls="upgradeGuide" data-guide="upgrade">更新洋馆</button>
+    </div>
+    <div class="installation" id="firstInstall">
+      <div class="setup">
+        <div id="browser" class="chooser" role="group" aria-label="选择桌面浏览器">
+          <button aria-pressed="true" data-client="Chrome"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="stroke:none"><path d="M2.8 6.6A10.6 10.6 0 0 1 21.4 7H12a5 5 0 0 0-4.5 2.8L6.9 14Z" fill="#fc655a"/><path d="M2.8 6.6 8 15a5 5 0 0 0 7.6 1.4l-3.5 6.3A10.65 10.65 0 0 1 2.8 6.6Z" fill="#40bf79"/><path d="M11.8 22.7 16.6 14a5 5 0 0 0-4.7-7h9.5a10.65 10.65 0 0 1-9.6 15.7Z" fill="#ffc657"/><circle cx="12" cy="12" r="4.5" fill="#4285f4" stroke="#f6fcff" stroke-width="1.2"/></svg>Chrome</button>
+          <button aria-pressed="false" data-client="Edge"><svg style="stroke:none" aria-hidden="true" viewBox="0 0 24 24"><path fill="#178ee2" d="M1 12a11 11 0 1 1 21 4c1-9-12-15-21-4"/><path fill="#3ad7ac" d="M1 12A11 11 0 0 1 23 11C23 19 12 17 12 14s6-1 3-5S4 7 1 12"/><path fill="#336dbf" d="M21 17A11 11 0 0 1 1 12S3 6 11 7C4 12 12 21 21 17"/></svg>Edge</button>
+        </div>
+        <p>请选择平时玩游戏的桌面浏览器。</p>
+        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.11/Rubick-Manor-v0.2.11.zip"><svg><use href="#download"/></svg>下载 ZIP<span data-version>v0.2.11</span></a>
+        <a class="minor" href="https://github.com/rubick952/rubick-manor/releases/latest" target="_blank" rel="noopener">前往 GitHub 查看安装包</a>
+      </div>
+      <ol id="walkthrough">
+        <li><h3>解压到固定文件夹</h3><p>解压下载的 ZIP，找到直接包含 <code>manifest.json</code> 的文件夹。安装后请保留它。</p></li>
+        <li><h3>打开扩展管理页</h3><p>复制下方地址，粘贴到 <span id="which">Chrome</span> 地址栏，按回车后开启「开发者模式」。</p><div class="address"><code id="address">chrome://extensions/</code><button id="copyAddress" aria-label="复制扩展管理页地址"><svg><use href="#copy"/></svg><span>复制</span></button></div><small id="helpCopy" role="status"></small></li>
+        <li><h3>加载洋馆</h3><p>点击「<span id="loadAction">加载已解压的扩展程序</span>」，选择第一步中的文件夹。</p></li>
+        <li><h3>回到游戏</h3><p>等游戏保存后刷新页面。点画面边缘的书签或工具栏里的洋馆图标，确认首页的训练师和队伍信息。</p></li>
+      </ol>
+    </div>
+    <div class="installation" id="upgradeGuide" hidden>
+      <div class="setup">
+        <div class="manor-door" aria-hidden="true"></div>
+        <h3>已经装过洋馆？</h3>
+        <p>优先用插件内的「一键更新」。没有这个按钮或无法授权时，可下载备用安装包。</p>
+        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.11/Rubick-Manor-v0.2.11.zip"><svg><use href="#download"/></svg>备用 ZIP<span data-version>v0.2.11</span></a>
+        <details class="manual"><summary>如何手动更新？</summary><p>将新版 ZIP 解压并覆盖原文件夹，在浏览器扩展管理页重新加载洋馆，再刷新游戏。保留原目录，只启用一份洋馆。</p></details>
+      </div>
+      <ol>
+        <li><h3>等游戏保存</h3><p>结束战斗，停止自动化并等计算完成。想保留一份设置和记录，可以先到「设置 → 插件数据备份」导出备份。</p></li>
+        <li><h3>在洋馆里检查更新</h3><p>打开「设置 → 关于洋馆」，点「检查更新」。发现新版本后，点「一键更新」。</p></li>
+        <li><h3>首次更新时授权</h3><p>选择当初加载洋馆的文件夹，确认里面有 <code>manifest.json</code>。按浏览器提示允许下载和写入。</p></li>
+        <li><h3>确认新版本</h3><p>更新完成后，插件会自动重新加载。如果游戏页面没有刷新，确认进度已保存后手动刷新，再到「关于洋馆」核对版本号。</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="updates" class="section narrow" aria-labelledby="u-heading">
+    <h2 id="u-heading">更新日志</h2>
+    <div class="changes">
+      <article><div>v0.2.11</div><div><h3>下一球命中前，先提醒你</h3><p>神兽捕捉新增共享进度和保护提醒。当计划中的目标预计下一球命中，而你正在另一场共享捕捉战时，洋馆可以在页面或桌面上提醒你。</p><p>修订了至尊晶洞宝石池和团战说明。设置页将本地读取和联网更新的说明分开显示。</p><a class="jump" href="#catch">查看神兽捕捉演示</a></div></article>
+      <article><div>v0.2.10</div><div><h3>在洋馆里见见 Rubick</h3><p>「设置」底部新增「关于作者」。点开头像，看看耿鬼一家在月光下的合照。</p></div></article>
+      <article><div>v0.2.9</div><div><h3>首次使用有引导，遇到问题能自查</h3><p>新增环境检测和桌面通知。备份可以带上捕获计划，也能选择保存冒险手记和历史战报。</p></div></article>
+      <article><div>v0.2.8</div><div><h3>神兽捕捉改看剩余球数</h3><p>继续正常游戏就能跟踪投球进度。对比不同目标的捕捉机会，还可以按用球最少规划捕获顺序。</p></div></article>
+    </div>
+    <details class="past"><summary>更早的版本<span>v0.2.0 – v0.2.7</span></summary>
+      <div class="changes">
+        <article><div>v0.2.7</div><div><h3>书签按原色显示</h3><p>竖版和迷你书签统一按原色显示，旧备份里的透明度设置不再生效。</p></div></article>
+        <article><div>v0.2.6</div><div><h3>把洋馆正门放在屏幕边缘</h3><p>迷你书签换成洋馆正门。庭院茶会种上粉蔷薇，午夜洋馆开出紫花。</p></div></article>
+        <article><div>v0.2.5</div><div><h3>并排对比两种许愿奖励</h3><p>同一次许愿可以比较有无比克提尼的结果。更新招式与学习等级，加快战斗模拟和蛋闪扫描。</p></div></article>
+        <article><div>v0.2.4</div><div><h3>从当前进度规划整场挑战</h3><p>阵容分析会跳过已完成的阶段，胜率接近时尽量少换人。培育屋分开展示辅助与亲代，新增辅助图鉴和许愿预测。</p></div></article>
+        <article><div>v0.2.3</div><div><h3>按章节查找游走神兽</h3><p>查看各地区的出没章节和图鉴提示。自动化遇到游走神兽或章节突袭时会等待战斗结束。</p></div></article>
+        <article><div>v0.2.2</div><div><h3>一键更新和连续派遣</h3><p>洋馆支持在插件内更新。地下派遣会逐队核对出发记录，同一方案最多连续派出四队。</p></div></article>
+        <article><div>v0.2.1</div><div><h3>更新团战和阿尔宙斯的规则</h3><p>适配普通与异色阿尔宙斯、周二团战。游戏版本不一致时，可以在确认风险后开启本轮自动化。</p></div></article>
+        <article><div>v0.2.0</div><div><h3>适配新版战斗和培育屋</h3><p>调整神兽战斗、培育屋辅助位、双胞胎和地下掉落规则。新增游戏版本检测。</p></div></article>
+      </div>
+    </details>
+    <a class="minor" href="https://github.com/rubick952/rubick-manor/releases" target="_blank" rel="noopener"><svg><use href="#git"/></svg>在 GitHub 查看全部版本</a>
+  </section>
+  <section id="faq" class="section narrow" aria-labelledby="q-heading">
+    <h2 id="q-heading">常见问题</h2>
+    <details open><summary>洋馆会上传或改动我的存档吗？</summary><p>洋馆在浏览器本地读取存档和计算，不上传存档或错误日志，也不直接改写存档。你开启自动化后，洋馆会操作游戏界面，奖励和道具消耗由游戏结算并保存。检查更新时会从 GitHub Pages 读取版本和安装包校验信息，安装包来自 GitHub Releases。</p></details>
+    <details><summary>安装后找不到书签，或读不到进度怎么办？</summary><p>确认只启用一份洋馆，允许它访问游戏站点。使用平时的浏览器个人资料和游戏网址，等游戏保存后刷新页面。在「设置 → 本地读取」点「重新读取」。仍有问题时，打开「环境检测」点「一键检测」。</p></details>
+    <details><summary>神兽捕捉还要离线等吗？共享 K 是什么？</summary><p>不用离线，继续正常游戏就好。K 是存档中已经消耗的共享投球数。固定神兽、游走神兽、每日异色团战、周二传说超级团体战和部分章节固定遭遇共用这段进度。每投一球都会推进，失败也算。剩余球数包含预计命中的那一球，未保存的投球会稍后显示。<a href="#catch">看界面示例</a></p></details>
+    <details><summary>开启保护提醒后，会帮我留住下一球吗？</summary><p>提醒只会提示你，不会暂停战斗或阻止投球。计划中的目标或收藏里已有挑战进度的固定神兽预计下一球命中时，你在另一场共享捕捉战中才会收到提醒。存档延迟、快速连投或页面休眠都可能让提醒来不及出现。</p></details>
+    <details><summary>自动化怎样暂停？可以在后台运行吗？</summary><p>任务默认关闭。启动后请只用一个游戏页面，保持标签页在前台。收起洋馆后任务仍可能继续，切到后台才会暂停。想立即停止，点「全部急停」或在游戏页按 <kbd>Alt + Shift + S</kbd>。游戏版本不一致时建议先等适配，继续运行可能出现误操作。</p></details>
+    <details><summary>怎样收到桌面通知？</summary><p>在「设置 → 桌面通知」中开启提醒，并允许当前游戏站点发送通知。可选择蛋成熟、地下队伍归队、捕捉机会保护、任务完成或异常停止。请保留游戏页面，后台运行时通知可能延迟。</p></details>
+    <details><summary>换电脑后怎样带走设置和记录？</summary><p>洋馆数据保存在当前浏览器，不会跨设备自动同步。在原设备的「设置 → 插件数据备份」中导出文件，再到新设备恢复。备份不含游戏存档、自动化设置、通知授权和错误日志。</p></details>
+    <details><summary>有新版本时，需要重新安装吗？</summary><p>一般不用。洋馆会自动检查新版本，更新前需要你确认。打开「设置 → 关于洋馆」也可以手动检查。<a href="#upgrade">查看更新步骤</a></p></details>
+    <details><summary>手机和 Firefox 可以用这里的安装包吗？</summary><p>这里提供的是桌面版 Chrome 和 Edge 的 ZIP 安装包。请在电脑上用这两款浏览器之一安装。</p></details>
+    <details><summary>遇到问题，怎样反馈给 Rubick？</summary><p>请带上洋馆版本、浏览器、操作步骤和问题截图。若有报错，可在「关于洋馆」复制或导出错误日志，检查内容后再发给作者。请勿附上游戏存档或账号信息。</p></details>
+  </section>
+</main>
+<footer><div>
+  <a class="brand" href="#home"><img src="manor.png" alt="" width="32" height="32">鲁比克洋馆</a>
+  <p>Rubick 制作的非官方随行插件，仅供个人使用。</p>
+  <div class="foot-links"><button id="visitNotice" aria-haspopup="dialog" aria-controls="welcomeNote">访客须知</button><a href="#home">回到首页</a></div>
+</div></footer>
+<dialog id="welcomeNote" aria-labelledby="noteTitle" aria-describedby="noteIntro noteMessage">
+  <div class="note-inner">
+    <div class="note-crest" aria-hidden="true"><div class="manor-door"></div></div>
+    <h2 id="noteTitle">欢迎来到鲁比克洋馆</h2>
+    <p id="noteIntro">这座洋馆是为相识的朋友准备的。</p>
+    <div class="note-rule" aria-hidden="true"><svg><use href="#glint"/></svg></div>
+    <p id="noteMessage"><strong>请留作自用，请勿分享或转发</strong><br>本页链接、插件安装包和下载地址。</p>
+    <button class="cta primary" id="enterManor" autofocus>知道了，进入洋馆</button>
+  </div>
+</dialog>
+<dialog id="lightbox" aria-labelledby="photoTitle">
+  <div class="viewer">
+    <div class="photo-toolbar">
+      <button class="icon-button" aria-label="上一张" id="previous"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span id="photoTitle" aria-live="polite"></span>
+      <button class="icon-button" aria-label="下一张" id="next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="icon-button" aria-label="关闭大图" id="dismiss" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <img alt="插件界面大图">
+  </div>
+</dialog>
+</body>
+</html>
