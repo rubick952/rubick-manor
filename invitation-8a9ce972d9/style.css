@@ -328,3 +328,6 @@ html:has(dialog[open]){overflow:hidden}
   #noteTitle{font-size:21px;margin-bottom:4px}
   #enterManor{margin-top:14px;min-height:44px}
 }
+
+.examples:has(button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,410px)}
+@media(max-width:355px){.examples:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}

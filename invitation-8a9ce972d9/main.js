@@ -7,9 +7,9 @@ const info = [
   {room:'洋馆藏书室',title:'想找的那只，在哪儿遇见？',lead:'按名称、编号、属性或招式查图鉴。看看它在哪一章出没、怎么进化，再对照自己的收集进度。',
    tips:['按持有情况筛选，也能同时查多个招式。','按进化家族找出还缺哪些异色。','在强度榜搜招式，筛出能学会它的精灵。'],
    views:[['图鉴大全','dex'],['异色收集','families'],['技能强度榜','moves']]},
-  {room:'星象观测室',title:'下一球，该留给谁？',lead:'打每日团战前，先比较不吃果和使用金色蔓莓果各需多少球，再把团战和神兽排进同一份捕获计划。',
-   tips:['团战中，神兽命中机会临近时提醒你切换。','从当前阶段规划阵容，也能单独分析一战。','查找路闪候选章节和预计遭遇次数。'],
-   views:[['神兽捕捉','catch'],['阵容分析','teams'],['路闪预测','road']]},
+  {room:'星象观测室',title:'今天的团战，值得重抽吗？',lead:'一眼看完各地区的异色首领。对照你的追闪目标和收藏，比较当前与预计重抽的两只。两只都有了，再看谁更抢手。',
+   tips:['对比不吃果和使用金色蔓莓果各需多少球。','把团战加入捕获顺序，快到神兽命中时提醒切换。','规划挑战阵容，也能查看路闪候选章节。'],
+   views:[['每日团战','daily'],['神兽捕捉','catch'],['阵容分析','teams'],['路闪预测','road']]},
   {room:'星象观测室',title:'下一颗糖，先喂给谁？',lead:'结合队伍的转生进度、手里的资源和下一个挑战目标，挑出值得优先培养的伙伴。',
    tips:['看培养优先级，比较资源分配方案。','分开查看辅助和亲代，按类别查辅助效果。','比较有无比克提尼时的许愿奖励。'],
    views:[['养成总览','growth'],['寄放亲代','helpers'],['许愿预测','wish']]},
@@ -135,8 +135,8 @@ function route(hash){
     guide(hash==='#upgrade'?'upgrade':'install');
     if(hash==='#upgrade')$('[data-guide=upgrade]').focus({preventScroll:true});
     $('#install').scrollIntoView();
-  }else if(hash==='#catch'){
-    chosen[1]=0;activate(1);tabs[1].focus({preventScroll:true});
+  }else if(hash==='#catch'||hash==='#daily'){
+    chosen[1]=info[1].views.findIndex(([,key])=>'#'+key===hash);activate(1);tabs[1].focus({preventScroll:true});
     $('#features').scrollIntoView();
   }
 }
