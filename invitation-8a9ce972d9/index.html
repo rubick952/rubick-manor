@@ -10,7 +10,7 @@
   <link rel="preload" href="midnight.webp" as="image" fetchpriority="high">
   <link rel="preload" href="manor.woff" as="font" type="font/woff" crossorigin>
   <script>try{if(localStorage.rmGarden==='day')document.documentElement.dataset.theme='day'}catch{}</script>
-  <link rel="stylesheet" href="style.css"><script defer src="scene.js"></script><script defer src="main.js?v=0.2.12"></script><script defer src="notice.js"></script>
+  <link rel="stylesheet" href="style.css"><script defer src="scene.js"></script><script defer src="main.js?v=0.2.12.2"></script><script defer src="notice.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true">
@@ -53,10 +53,10 @@
       <h1 id="title">鲁比克洋馆<svg aria-hidden="true"><use href="#glint"/></svg></h1>
       <p>查图鉴、追异色、规划队伍。<br>在游戏里打开洋馆，看看下一球该留给谁。</p>
       <div class="actions">
-        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.12/Rubick-Manor-v0.2.12.zip"><svg><use href="#download"/></svg>立即下载</a>
+        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.12.2/Rubick-Manor-v0.2.12.2.zip"><svg><use href="#download"/></svg>立即下载</a>
         <a class="cta secondary" href="#install"><svg><use href="#book"/></svg>安装指南</a>
       </div>
-      <div class="for"><a class="version" title="查看更新日志" href="#updates"><span data-version>v0.2.12</span></a><span>Chrome / Edge 桌面插件</span></div>
+      <div class="for"><a class="version" title="查看更新日志" href="#updates"><span data-version>v0.2.12.2</span></a><span>Chrome / Edge 桌面插件</span></div>
     </div>
     <a class="scroll" aria-label="向下浏览功能导览" href="#features"><span></span></a>
     <button id="motion" class="icon-button" title="暂停动画" aria-label="暂停动画"><svg><use href="#pause"/></svg></button>
@@ -81,7 +81,7 @@
         </div>
       </div>
       <div class="stage"><div class="orbit"></div>
-        <button class="enlarge" aria-label="放大插件界面"><img id="screen" src="night-dex.webp?v=0.2.12" loading="lazy" decoding="async" width="456" height="888" alt="图鉴大全界面"><span><svg><use href="#zoom"/></svg>查看大图</span></button>
+        <button class="enlarge" aria-label="放大插件界面"><img id="screen" src="night-dex.webp?v=0.2.12.2" loading="lazy" decoding="async" width="456" height="888" alt="图鉴大全界面"><span><svg><use href="#zoom"/></svg>查看大图</span></button>
         <span class="caption"><span id="screenName" aria-live="polite">图鉴大全</span> · 示例存档</span>
       </div>
     </div>
@@ -99,7 +99,7 @@
           <button aria-pressed="false" data-client="Edge"><svg style="stroke:none" aria-hidden="true" viewBox="0 0 24 24"><path fill="#178ee2" d="M1 12a11 11 0 1 1 21 4c1-9-12-15-21-4"/><path fill="#3ad7ac" d="M1 12A11 11 0 0 1 23 11C23 19 12 17 12 14s6-1 3-5S4 7 1 12"/><path fill="#336dbf" d="M21 17A11 11 0 0 1 1 12S3 6 11 7C4 12 12 21 21 17"/></svg>Edge</button>
         </div>
         <p>请选择平时玩游戏的桌面浏览器。</p>
-        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.12/Rubick-Manor-v0.2.12.zip"><svg><use href="#download"/></svg>下载 ZIP<span data-version>v0.2.12</span></a>
+        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.12.2/Rubick-Manor-v0.2.12.2.zip"><svg><use href="#download"/></svg>下载 ZIP<span data-version>v0.2.12.2</span></a>
         <a class="minor" href="https://github.com/rubick952/rubick-manor/releases/latest" target="_blank" rel="noopener">前往 GitHub 查看安装包</a>
       </div>
       <ol id="walkthrough">
@@ -114,7 +114,7 @@
         <div class="manor-door" aria-hidden="true"></div>
         <h3>已经装过洋馆？</h3>
         <p>优先用插件内的「一键更新」。没有这个按钮或无法授权时，可下载备用安装包。</p>
-        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.12/Rubick-Manor-v0.2.12.zip"><svg><use href="#download"/></svg>备用 ZIP<span data-version>v0.2.12</span></a>
+        <a class="cta primary" data-download href="https://github.com/rubick952/rubick-manor/releases/download/v0.2.12.2/Rubick-Manor-v0.2.12.2.zip"><svg><use href="#download"/></svg>备用 ZIP<span data-version>v0.2.12.2</span></a>
         <details class="manual"><summary>如何手动更新？</summary><p>将新版 ZIP 解压并覆盖原文件夹，在浏览器扩展管理页重新加载洋馆，再刷新游戏。保留原目录，只启用一份洋馆。</p></details>
       </div>
       <ol>
@@ -128,6 +128,7 @@
   <section id="updates" class="section narrow" aria-labelledby="u-heading">
     <h2 id="u-heading">更新日志</h2>
     <div class="changes">
+      <article><div>v0.2.12.2</div><div><h3>每日团战，吃金色蔓莓果能省几球？</h3><p>在「神兽捕捉」里比较不吃果和使用金色蔓莓果各需多少球，再把选好的方案加入捕获顺序规划。团战中，若接下来 3 球有神兽命中机会，洋馆会提醒你切换目标。</p><a class="jump" href="#catch">查看每日团战示例</a></div></article>
       <article><div>v0.2.12</div><div><h3>刷 MEGA 石，蹲路闪</h3><p>在 MEGA 石预测里展开目标，可加入野生战斗或地图探索刷取任务。路闪会给切章留出余量，重算可同步同一目标，遇到后再核对异色。图鉴和强度榜都能按招式查找精灵。</p></div></article>
       <article><div>v0.2.11</div><div><h3>下一球命中前，先提醒你</h3><p>神兽捕捉新增共享进度和保护提醒。当计划中的目标预计下一球命中，而你正在另一场共享捕捉战时，洋馆可以在页面或桌面上提醒你。</p><p>修订了至尊晶洞宝石池和团战说明。设置页将本地读取和联网更新的说明分开显示。</p><a class="jump" href="#catch">查看神兽捕捉演示</a></div></article>
       <article><div>v0.2.10</div><div><h3>在洋馆里见见 Rubick</h3><p>「设置」底部新增「关于作者」。点开头像，看看耿鬼一家在月光下的合照。</p></div></article>
@@ -153,7 +154,8 @@
     <details open><summary>洋馆会上传或改动我的存档吗？</summary><p>洋馆在浏览器本地读取存档和计算，不上传存档或错误日志，也不直接改写存档。你开启自动化后，洋馆会操作游戏界面，奖励和道具消耗由游戏结算并保存。检查更新时会从 GitHub Pages 读取版本和安装包校验信息，安装包来自 GitHub Releases。</p></details>
     <details><summary>安装后找不到书签，或读不到进度怎么办？</summary><p>确认只启用一份洋馆，允许它访问游戏站点。使用平时的浏览器个人资料和游戏网址，等游戏保存后刷新页面。在「设置 → 本地读取」点「重新读取」。仍有问题时，打开「环境检测」点「一键检测」。</p></details>
     <details><summary>神兽捕捉还要离线等吗？共享 K 是什么？</summary><p>不用离线，继续正常游戏就好。K 是存档中已经消耗的共享投球数。固定神兽、游走神兽、每日异色团战、周二传说超级团体战和部分章节固定遭遇共用这段进度。每投一球都会推进，失败也算。剩余球数包含预计命中的那一球，未保存的投球会稍后显示。<a href="#catch">看界面示例</a></p></details>
-    <details><summary>开启保护提醒后，会帮我留住下一球吗？</summary><p>提醒只会提示你，不会暂停战斗或阻止投球。计划中的目标或收藏里已有挑战进度的固定神兽预计下一球命中时，你在另一场共享捕捉战中才会收到提醒。存档延迟、快速连投或页面休眠都可能让提醒来不及出现。</p></details>
+    <details><summary>没开打也能比较每日团战的树果吗？</summary><p>可以。在「预测 → 神兽捕捉 → 捕捉机会对比」点「每日团战」。还没读到首领时，选择今天抽到的地区即可按当地保底进度试算。每行都从下一球算到抓住为止，假设果效全程有效。换果会替换同一场团战的方案，不会自动使用道具。</p></details>
+    <details><summary>保护提醒会帮我留住下一球吗？</summary><p>需要你自己切换目标。开启提醒后，洋馆会检查计划里的目标和收藏中已有挑战进度的固定神兽。打每日团战时，距离命中还剩 2 至 3 球会提前提醒，下一球命中时再提醒。其他共享捕捉战只提醒下一球。提醒不会暂停战斗或阻止投球，存档延迟、快速连投和页面休眠都可能让提醒来不及出现。</p></details>
     <details><summary>为什么有些 MEGA 石不能自动刷取？</summary><p>地图刷取支持野生战斗和地图探索。请先确认通关卡洛斯联盟，满足天气、时段和同行条件。首领、晶洞与固定奖励需单独获取。刷取和路闪不能同时开启。</p></details>
     <details><summary>路闪会自动捕捉吗？</summary><p>洋馆会按方案切换章节，临近切章时可能点一次当前倍速，让游戏正常保存。云同步由游戏决定。实际遇到和捕获要分开看，存档延迟或特殊遭遇仍可能导致错过。</p></details>
     <details><summary>自动化怎样暂停？可以在后台运行吗？</summary><p>任务默认关闭。启动后请只用一个游戏页面，保持标签页在前台。收起洋馆后任务仍可能继续，切到后台才会暂停。想立即停止，点「全部急停」或在游戏页按 <kbd>Alt + Shift + S</kbd>。游戏版本不一致时建议先等适配，继续运行可能出现误操作。</p></details>
